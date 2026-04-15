@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>白沙屯媽祖進香｜北港觀禮攻略 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:    #8B0000;
+    --red-mid:#6a0000;
+    --gold:   #C9A84C;
+    --gold-lt:#e8c96a;
+    --bg:     #1a0a0a;
+    --card:   #2a0f0f;
+    --card2:  #321212;
+    --text:   #f0e0c0;
+    --muted:  #9a7a5a;
+    --green:  #4a8a5a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Noto Serif TC", "Times New Roman", serif;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding-bottom: 100px;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 14px 48px;
+  }
+
+  /* ─── FLOATING NAV ─── */
+  .quick-nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    background: rgba(26,10,10,0.92);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 8px 12px;
+    z-index: 999;
+    backdrop-filter: blur(8px);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .quick-nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.18s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--red);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 40px 16px 32px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+  .hero-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    margin: 8px 0;
+  }
+  .hero-line::before,
+  .hero-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .hero-deco { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.15em; }
+  .hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 30px rgba(201,168,76,0.4);
+    margin: 14px 0 8px;
+    line-height: 1.2;
+  }
+  .hero .sub { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ─── SECTION ─── */
+  .section { margin-top: 28px; }
+  .section-title {
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    padding: 5px 0 5px 12px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 14px;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 16px 16px 14px;
+    margin-bottom: 12px;
+  }
+  .card-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: var(--red);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    padding: 2px 10px;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 26px; margin-bottom: 12px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.15));
+  }
+  .tl-stop {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 3px 0;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -22px; top: 7px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--muted);
+  }
+  .tl-dot.key {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 6px rgba(201,168,76,0.5);
+    width: 11px; height: 11px;
+    left: -23px; top: 6px;
+  }
+  .tl-station { font-size: 0.9rem; color: var(--text); min-width: 36px; }
+  .tl-station.key { color: var(--gold); font-weight: bold; }
+  .tl-time { font-size: 0.8rem; color: var(--muted); font-family: monospace; }
+  .tl-note {
+    font-size: 0.8rem; color: var(--muted);
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px dashed rgba(201,168,76,0.25);
+  }
+  .tl-note strong { color: var(--gold-lt); }
+
+  /* ─── STEPS ─── */
+  .steps { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .step { display: flex; align-items: flex-start; gap: 10px; }
+  .step-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .step-text { font-size: 0.88rem; color: var(--text); line-height: 1.6; }
+
+  /* ─── BUTTONS ─── */
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 14px;
+    background: var(--red);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover, .btn:active { background: var(--gold); color: var(--red); }
+  .btn.sm { padding: 7px 12px; font-size: 0.78rem; }
+  .btn.full { flex: 1; justify-content: center; }
+
+  /* ─── GPS ─── */
+  .gps-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+
+  /* ─── MAP ─── */
+  .map-wrap {
+    border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--gold); margin-bottom: 8px;
+  }
+  .map-wrap iframe { display: block; width: 100%; height: 200px; border: none; }
+  .map-note { font-size: 0.78rem; color: var(--gold); padding: 6px 2px 0; }
+
+  /* ─── CHECKLIST ─── */
+  .progress-bar-wrap { margin-bottom: 12px; }
+  .progress-label { font-size: 0.8rem; color: var(--gold); margin-bottom: 6px; }
+  .progress-track {
+    height: 6px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 3px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--gold-lt));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  .checklist { display: flex; flex-direction: column; gap: 2px; }
+  .check-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 8px;
+    border-radius: 6px; cursor: pointer;
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+  }
+  .check-item:active { background: rgba(201,168,76,0.08); }
+  .check-box {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--gold);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    font-size: 13px;
+  }
+  .check-item.done .check-box { background: var(--gold); color: var(--red); }
+  .check-item.done .check-box::after { content: '✓'; font-weight: bold; }
+  .check-text { font-size: 0.88rem; color: var(--text); transition: color 0.15s; }
+  .check-item.done .check-text { text-decoration: line-through; color: var(--muted); }
+
+  /* ─── ETIQUETTE ─── */
+  .etiquette-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 400px) { .etiquette-grid { grid-template-columns: 1fr; } }
+  .etiquette-col {
+    background: var(--card2);
+    border-radius: 8px; padding: 12px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .etiquette-title {
+    font-size: 0.77rem; letter-spacing: 0.06em;
+    margin-bottom: 8px; padding-bottom: 6px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .etiquette-title.do { color: #6dbf7e; }
+  .etiquette-title.dont { color: #e06060; }
+  .etiquette-item { font-size: 0.8rem; line-height: 1.6; margin-bottom: 7px; }
+  .etiquette-item.do { color: #b8dfc0; }
+  .etiquette-item.dont { color: #e8b0b0; }
+  .etiquette-mark { font-weight: bold; margin-right: 3px; }
+
+  /* ─── FOOD ─── */
+  .food-tabs {
+    display: flex; gap: 6px; margin-bottom: 12px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .food-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-btn.active { background: var(--red); color: var(--gold); border-color: var(--gold); }
+  .food-panel { display: none; }
+  .food-panel.active { display: block; }
+  .food-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .food-item:last-child { border-bottom: none; }
+  .food-icon {
+    flex-shrink: 0;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--red-mid);
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .food-info { flex: 1; }
+  .food-name { font-size: 0.9rem; color: var(--gold-lt); margin-bottom: 2px; }
+  .food-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .food-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-top: 4px;
+  }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-top: 4px;
+    background: rgba(26,80,160,0.25);
+    color: #7ab8f5;
+    border: 1px solid rgba(100,160,255,0.35);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .map-link:hover { background: rgba(26,80,160,0.5); color: #aad4ff; }
+  .tag-must { background: rgba(139,0,0,0.5); color: #ffb3b3; border: 1px solid rgba(255,100,100,0.3); }
+  .tag-local { background: rgba(50,80,30,0.5); color: #b8dfb0; border: 1px solid rgba(100,180,80,0.3); }
+  .tag-queue { background: rgba(80,60,10,0.5); color: var(--gold-lt); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* ─── RISK ─── */
+  .risk-list { display: flex; flex-direction: column; gap: 8px; }
+  .risk-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--card2);
+    border-left: 3px solid;
+  }
+  .risk-item.high { border-color: #e06060; }
+  .risk-item.mid  { border-color: var(--gold); }
+  .risk-badge {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-top: 2px;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+  }
+  .risk-item.high .risk-badge { background: rgba(224,96,96,0.2); color: #e06060; border: 1px solid #e06060; }
+  .risk-item.mid  .risk-badge { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--gold); }
+  .risk-content { flex: 1; }
+  .risk-title { font-size: 0.88rem; color: var(--text); margin-bottom: 2px; }
+  .risk-action { font-size: 0.78rem; color: var(--muted); }
+  .risk-action strong { color: var(--gold-lt); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 40px; text-align: center; padding: 20px 0 12px;
+  }
+  .footer-line {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+  }
+  .footer-line::before, .footer-line::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .footer-line span { color: var(--gold); font-size: 0.8rem; }
+  .footer-blessing {
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 20px rgba(201,168,76,0.3);
+    margin-bottom: 10px;
+  }
+  .footer-small { font-size: 0.72rem; color: var(--muted); }
+
+  /* ─── 財源滾滾 CANVAS ─── */
+  #money-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container { position: relative; z-index: 1; }
+  .quick-nav { z-index: 999; }
+</style>
+</head>
+<body>
+
+<canvas id="money-canvas"></canvas>
+
+<script>
+(function(){
+  const canvas = document.getElementById('money-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize(){
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // 金幣符號池
+  const SYMBOLS = ['💰','🪙','💴','💵','💛','✨','🌟','金','財','福','祿','壽'];
+  const COINS = [];
+  const COUNT = 38;
+
+  function rand(a, b){ return Math.random()*(b-a)+a; }
+
+  function createCoin(){
+    return {
+      x: rand(0, window.innerWidth),
+      y: rand(-200, -10),
+      size: rand(14, 28),
+      speed: rand(0.6, 2.2),
+      spin: rand(-0.04, 0.04),
+      angle: 0,
+      opacity: rand(0.25, 0.65),
+      symbol: SYMBOLS[Math.floor(Math.random()*SYMBOLS.length)],
+      sway: rand(-0.5, 0.5),
+      swaySpeed: rand(0.008, 0.025),
+      swayAmt: rand(18, 60),
+      t: rand(0, Math.PI*2)
+    };
+  }
+
+  for(let i=0;i<COUNT;i++){
+    const c = createCoin();
+    c.y = rand(0, window.innerHeight); // 初始散佈全螢幕
+    COINS.push(c);
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(const c of COINS){
+      c.t += c.swaySpeed;
+      c.x += Math.sin(c.t)*c.sway + c.sway*0.3;
+      c.y += c.speed;
+      c.angle += c.spin;
+
+      if(c.y > canvas.height + 40){
+        Object.assign(c, createCoin());
+        c.x = rand(0, canvas.width);
+      }
+
+      ctx.save();
+      ctx.globalAlpha = c.opacity;
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.angle);
+      ctx.font = `${c.size}px serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // 金色光暈
+      ctx.shadowColor = 'rgba(201,168,76,0.7)';
+      ctx.shadowBlur = 8;
+      ctx.fillText(c.symbol, 0, 0);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+<!-- ═══ FLOATING NAV ═══ -->
+<nav class="quick-nav">
+  <a class="nav-btn" href="#sec-transport">🚄 交通</a>
+  <a class="nav-btn" href="#sec-gps">📡 媽祖位置</a>
+  <a class="nav-btn" href="#sec-map">🗺 地圖</a>
+  <a class="nav-btn" href="#sec-checklist">✅ 清單</a>
+  <a class="nav-btn" href="#sec-food">🍜 美食</a>
+  <a class="nav-btn" href="#sec-risk">⚠️ 風險</a>
+</nav>
+
+<div class="container">
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero">
+    <div class="hero-line"><span class="hero-deco">✦ 丙午年 ◈ 進香 ◈ 祈福 ✦</span></div>
+    <h1>白沙屯媽祖進香</h1>
+    <p class="sub">北港觀禮攻略 · 2026 丙午年 · 4月16日 · 板橋出發</p>
+    <div class="hero-line"><span class="hero-deco">◈ ◈ ◈</span></div>
+  </div>
+
+  <!-- ═══ 交通行程 ═══ -->
+  <div class="section" id="sec-transport">
+    <div class="section-title">✦ 交通行程</div>
+
+    <div class="card">
+      <div class="card-label">去程｜高鐵 803 車次</div>
+      <div class="timeline">
+        <div class="tl-stop"><div class="tl-dot key"></div><span class="tl-station key">板橋</span><span class="tl-time">06:34 出發</span></div>
+        <div class="tl-stop"><div class="tl-dot"></div><span class="tl-station">桃園</span><span class="tl-time">06:49</span></div>
+        <div class="tl-stop"><div class="tl-dot"></div><span class="tl-station">新竹</span><span class="tl-time">07:02</span></div>
+        <div class="tl-stop"><div class="tl-dot"></div><span class="tl-station">台中</span><span class="tl-time">07:32</span></div>
+        <div class="tl-stop"><div class="tl-dot"></div><span class="tl-station">彰化</span><span class="tl-time">07:45</span></div>
+        <div class="tl-stop"><div class="tl-dot key"></div><span class="tl-station key">雲林</span><span class="tl-time">07:56 下車</span></div>
+      </div>
+      <div class="tl-note">下車後搭 <strong>高鐵快捷公車 301（免費）</strong> 前往北港，車程約 40–50 分鐘</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">回程｜高鐵 664 車次｜嘉義 → 板橋</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">步行至 <strong style="color:var(--gold-lt)">北港家樂福</strong>（華南路 × 民主路口，約 5–10 分鐘）</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">搭接駁車 → <strong style="color:var(--gold-lt)">高鐵嘉義站</strong>，每 10–15 分鐘一班，08:00–22:00</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">搭乘 <strong style="color:var(--gold-lt)">高鐵 664 車次</strong> 嘉義 → 板橋，車程約 1 小時，票價約 $1,015</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GPS ═══ -->
+  <div class="section" id="sec-gps">
+    <div class="section-title">✦ 媽祖現在在哪？</div>
+    <div class="card">
+      <p class="gps-desc">路線完全不固定，出發前務必確認鑾轎位置，避免乾等。搭車途中就先查好。</p>
+      <div class="btn-row">
+        <a class="btn full" href="https://gps.godmaps.tw/" target="_blank" rel="noopener">📡 GPS 即時定位</a>
+        <a class="btn full" href="https://www.youtube.com/@baishatunmazu" target="_blank" rel="noopener">📺 YouTube 直播</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 地圖 ═══ -->
+  <div class="section" id="sec-map">
+    <div class="section-title">✦ 北港朝天宮位置</div>
+    <div class="card">
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3660.7!2d120.3019!3d23.5697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346ebf44d4b7e085%3A0xc8fa7c41be4d62c5!2z5YyX5rW35pyN5Yed5a246K2m!5e0!3m2!1szh-TW!2stw!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="北港朝天宮"></iframe>
+      </div>
+      <div class="map-note">⚠ 回程接駁站在北港家樂福（華南路×民主路口），非廟前，需步行約 5–10 分鐘</div>
+    </div>
+  </div>
+
+  <!-- ═══ 裝備清單 ═══ -->
+  <div class="section" id="sec-checklist">
+    <div class="section-title">✦ 出門前打包清單</div>
+    <div class="card">
+      <div class="progress-bar-wrap">
+        <div class="progress-label" id="progress-label">已完成 0 / 10 項</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="checklist" id="checklist">
+        <div class="check-item" data-id="0"><div class="check-box"></div><span class="check-text">高鐵去程票（803 車次，板橋 06:34）</span></div>
+        <div class="check-item" data-id="1"><div class="check-box"></div><span class="check-text">高鐵回程票（664 車次，嘉義→板橋）✔ 已訂</span></div>
+        <div class="check-item" data-id="2"><div class="check-box"></div><span class="check-text">好走舊鞋（勿穿涼鞋或新鞋）</span></div>
+        <div class="check-item" data-id="3"><div class="check-box"></div><span class="check-text">薄長袖或輕便外套</span></div>
+        <div class="check-item" data-id="4"><div class="check-box"></div><span class="check-text">帽子＋防曬乳</span></div>
+        <div class="check-item" data-id="5"><div class="check-box"></div><span class="check-text">口罩（香煙與炮竹煙霧很多）</span></div>
+        <div class="check-item" data-id="6"><div class="check-box"></div><span class="check-text">行動電源（GPS 耗電極快）</span></div>
+        <div class="check-item" data-id="7"><div class="check-box"></div><span class="check-text">現金（攤販多不刷卡）</span></div>
+        <div class="check-item" data-id="8"><div class="check-box"></div><span class="check-text">補水飲料＋小零食</span></div>
+        <div class="check-item" data-id="9"><div class="check-box"></div><span class="check-text">小毛巾或手帕</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 進香禮儀 ═══ -->
+  <div class="section" id="sec-etiquette">
+    <div class="section-title">✦ 進香禮儀</div>
+    <div class="card">
+      <div class="etiquette-grid">
+        <div class="etiquette-col">
+          <div class="etiquette-title do">應做事項</div>
+          <div class="etiquette-item do"><span class="etiquette-mark">✓</span>鑾轎經過合掌鞠躬，不需下跪</div>
+          <div class="etiquette-item do"><span class="etiquette-mark">✓</span>素色或紅色服裝最合適</div>
+          <div class="etiquette-item do"><span class="etiquette-mark">✓</span>煙霧刺激時退至外圍休息</div>
+        </div>
+        <div class="etiquette-col">
+          <div class="etiquette-title dont">注意禁忌</div>
+          <div class="etiquette-item dont"><span class="etiquette-mark">✗</span>勿將手機伸進轎前拍照（大忌）</div>
+          <div class="etiquette-item dont"><span class="etiquette-mark">✗</span>勿在神轎旁大聲喧嘩</div>
+          <div class="etiquette-item dont"><span class="etiquette-mark">✗</span>勿穿全黑或全白服裝</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 美食推薦 ═══ -->
+  <div class="section" id="sec-food">
+    <div class="section-title">✦ 附近美食推薦</div>
+    <div class="card">
+      <div class="food-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-beikang')">🏯 北港朝天宮</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-chiayi-hsr')">🚄 嘉義高鐵站</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-chiayi-tr')">🚂 嘉義火車站</button>
+      </div>
+
+      <!-- 北港 -->
+      <div class="food-panel active" id="tab-beikang">
+        <div class="food-item">
+          <div class="food-icon">🍡</div>
+          <div class="food-info">
+            <div class="food-name">老牌北港麻花捲</div>
+            <div class="food-desc">廟口必買伴手禮，酥脆不油膩，現炸現賣</div>
+            <span class="food-tag tag-must">必買</span><span class="food-tag tag-local">在地老店</span>
+            <a class="map-link" href="https://www.google.com/maps/search/北港麻花捲+北港朝天宮" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🍚</div>
+          <div class="food-info">
+            <div class="food-name">北港碗粿</div>
+            <div class="food-desc">廟口周邊多家，傳統米香滷汁，一碗 40–50 元</div>
+            <span class="food-tag tag-local">在地小吃</span>
+            <a class="map-link" href="https://www.google.com/maps/search/北港碗粿+雲林縣北港鎮" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🥣</div>
+          <div class="food-info">
+            <div class="food-name">北港甜米糕</div>
+            <div class="food-desc">進香人潮必補充熱量，廟旁攤販現做</div>
+            <span class="food-tag tag-local">在地小吃</span>
+            <a class="map-link" href="https://www.google.com/maps/search/北港米糕+雲林縣北港鎮" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🧆</div>
+          <div class="food-info">
+            <div class="food-name">廟口蔥油餅 / 蚵仔煎</div>
+            <div class="food-desc">廟前廣場攤販，現煎現吃，等鑾轎時順便吃</div>
+            <span class="food-tag tag-queue">等鑾轎必備</span>
+            <a class="map-link" href="https://www.google.com/maps/search/北港朝天宮廟口小吃" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🫙</div>
+          <div class="food-info">
+            <div class="food-name">北港花生糖 / 芝麻糖</div>
+            <div class="food-desc">朝天宮周邊老店，手工製作，口味紮實</div>
+            <span class="food-tag tag-must">必買</span><span class="food-tag tag-local">伴手禮</span>
+            <a class="map-link" href="https://www.google.com/maps/search/北港花生糖+朝天宮" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 嘉義高鐵 -->
+      <div class="food-panel" id="tab-chiayi-hsr">
+        <div class="food-item">
+          <div class="food-icon">🍱</div>
+          <div class="food-info">
+            <div class="food-name">高鐵站內便當 / 超商</div>
+            <div class="food-desc">站內有 7-11、便當店，趕車前快速補充首選</div>
+            <span class="food-tag tag-queue">方便快速</span>
+            <a class="map-link" href="https://www.google.com/maps/search/高鐵嘉義站+餐廳" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🫕</div>
+          <div class="food-info">
+            <div class="food-name">嘉義火雞肉飯（高鐵站周邊）</div>
+            <div class="food-desc">站外 5 分鐘車程有多家，高鐵特區也有嘉義美食</div>
+            <span class="food-tag tag-local">嘉義名物</span>
+            <a class="map-link" href="https://www.google.com/maps/search/火雞肉飯+嘉義高鐵站" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🧁</div>
+          <div class="food-info">
+            <div class="food-name">里仁 / 老楊方塊酥</div>
+            <div class="food-desc">站內伴手禮區，嘉義特產帶回台北最方便</div>
+            <span class="food-tag tag-must">伴手禮</span>
+            <a class="map-link" href="https://www.google.com/maps/search/老楊方塊酥+嘉義" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 嘉義火車站 -->
+      <div class="food-panel" id="tab-chiayi-tr">
+        <div class="food-item">
+          <div class="food-icon">🍗</div>
+          <div class="food-info">
+            <div class="food-name">噴水火雞肉飯</div>
+            <div class="food-desc">嘉義最知名老字號，火車站步行 5 分鐘，米粒彈牙油雞脂香</div>
+            <span class="food-tag tag-must">必吃</span><span class="food-tag tag-queue">常排隊</span>
+            <a class="map-link" href="https://www.google.com/maps/search/噴水火雞肉飯+嘉義" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🍢</div>
+          <div class="food-info">
+            <div class="food-name">阿霞火雞肉飯</div>
+            <div class="food-desc">在地人推薦，份量紮實，平日等待時間較短</div>
+            <span class="food-tag tag-local">在地口碑</span>
+            <a class="map-link" href="https://www.google.com/maps/search/阿霞火雞肉飯+嘉義" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🍲</div>
+          <div class="food-info">
+            <div class="food-name">東市場豬血湯 / 牛雜湯</div>
+            <div class="food-desc">站附近東市場，老嘉義人早餐首選，湯頭濃厚</div>
+            <span class="food-tag tag-local">在地隱藏版</span>
+            <a class="map-link" href="https://www.google.com/maps/search/嘉義東市場+豬血湯" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🥮</div>
+          <div class="food-info">
+            <div class="food-name">文化路夜市</div>
+            <div class="food-desc">若傍晚返程可逛，雞肉飯、方塊酥、砂鍋魚頭一次吃到</div>
+            <span class="food-tag tag-queue">傍晚限定</span>
+            <a class="map-link" href="https://www.google.com/maps/search/嘉義文化路夜市" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🍧</div>
+          <div class="food-info">
+            <div class="food-name">蘭井街 QQ 粉條冰</div>
+            <div class="food-desc">嘉義特色甜品，天熱必吃，步行可達</div>
+            <span class="food-tag tag-local">消暑推薦</span>
+            <a class="map-link" href="https://www.google.com/maps/search/嘉義蘭井街+粉條冰" target="_blank" rel="noopener">📍 Google 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 風險速覽 ═══ -->
+  <div class="section" id="sec-risk">
+    <div class="section-title">✦ 出行風險速覽</div>
+    <div class="card">
+      <div class="risk-list">
+        <div class="risk-item high">
+          <div class="risk-badge">高</div>
+          <div class="risk-content">
+            <div class="risk-title">錯過 06:34 高鐵</div>
+            <div class="risk-action">→ <strong>今晚備好票，明早提早 30 分鐘出發</strong></div>
+          </div>
+        </div>
+        <div class="risk-item high">
+          <div class="risk-badge">高</div>
+          <div class="risk-content">
+            <div class="risk-title">到北港鑾轎還沒到，白等</div>
+            <div class="risk-action">→ <strong>搭車途中就開 GPS 確認位置</strong></div>
+          </div>
+        </div>
+        <div class="risk-item high">
+          <div class="risk-badge">高</div>
+          <div class="risk-content">
+            <div class="risk-title">回程 664 高鐵票已售完</div>
+            <div class="risk-action">→ <strong>現在就訂票！</strong>傍晚嘉義→板橋是熱門班次</div>
+          </div>
+        </div>
+        <div class="risk-item mid">
+          <div class="risk-badge">中</div>
+          <div class="risk-content">
+            <div class="risk-title">回程接駁大排長龍（17–19 時尖峰）</div>
+            <div class="risk-action">→ <strong>提早或壓後離開</strong>，避開退場尖峰</div>
+          </div>
+        </div>
+        <div class="risk-item mid">
+          <div class="risk-badge">中</div>
+          <div class="risk-content">
+            <div class="risk-title">手機沒電 / 中暑 / 煙霧刺激</div>
+            <div class="risk-action">→ <strong>行動電源 + 帽子 + 口罩</strong>三件缺一不可</div>
+          </div>
+        </div>
+        <div class="risk-item mid">
+          <div class="risk-badge">中</div>
+          <div class="risk-content">
+            <div class="risk-title">找不到接駁站（非廟前）</div>
+            <div class="risk-action">→ <strong>提前存好北港家樂福離線地圖</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <div class="footer-line"><span>✦ ◈ ✦</span></div>
+    <div class="footer-blessing">媽祖保庇，一路平安 🙏</div>
+    <div class="footer-small">資料整理自各媒體報導，實際狀況以現場為準</div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ─── Checklist ───
+  (function () {
+    var TOTAL = 10, KEY = 'mazu2026_checks';
+    var state = {};
+    try { var s = localStorage.getItem(KEY); if (s) state = JSON.parse(s); } catch(e){}
+    function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+    function update(){
+      var done = Object.values(state).filter(Boolean).length;
+      document.getElementById('progress-label').textContent = '已完成 ' + done + ' / ' + TOTAL + ' 項';
+      document.getElementById('progress-fill').style.width = Math.round(done/TOTAL*100) + '%';
+    }
+    function apply(item){
+      item.classList.toggle('done', !!state[item.dataset.id]);
+    }
+    document.querySelectorAll('.check-item').forEach(function(item){
+      apply(item);
+      item.addEventListener('click', function(){
+        state[item.dataset.id] = !state[item.dataset.id];
+        apply(item); save(); update();
+      });
+    });
+    update();
+  })();
+
+  // ─── Food tabs ───
+  function switchTab(btn, panelId) {
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.food-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // ─── Nav active highlight on scroll ───
+  (function(){
+    var sections = ['sec-transport','sec-gps','sec-map','sec-checklist','sec-food','sec-risk'];
+    var navBtns = document.querySelectorAll('.nav-btn');
+    window.addEventListener('scroll', function(){
+      var scrollY = window.scrollY + window.innerHeight * 0.35;
+      var current = sections[0];
+      sections.forEach(function(id){
+        var el = document.getElementById(id);
+        if(el && el.offsetTop <= scrollY) current = id;
+      });
+      navBtns.forEach(function(btn){
+        var href = btn.getAttribute('href').replace('#','');
+        btn.classList.toggle('active', href === current);
+      });
+    }, {passive:true});
+  })();
+</script>
+</body>
+</html>
